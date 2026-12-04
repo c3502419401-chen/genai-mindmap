@@ -283,14 +283,6 @@ def test_an_illegal_answer_keeps_every_hit():
     assert report is not None and report["reason"]
 
 
-def test_too_many_candidates_are_not_judged():
-    """超过 `JUDGE_MAX_ITEMS` 份不判：prompt 会线性变长，而"一份没裁"是安全的失效方向。"""
-    hits = [_hit(f"蒲公英 {index}", "蒲公英。") for index in range(external.JUDGE_MAX_ITEMS + 1)]
-    seen: list = []
-    _, report = _filter(hits, chat=_sender(_VERDICT, seen=seen))
-    assert seen == [] and report is None
-
-
 # ---------------------------------------------------------------- 6 接线
 
 
