@@ -352,7 +352,7 @@ def test_intake_ingests_the_external_material(monkeypatch):
     """没有材料 → 外部检索补位 → **入图**，账目挂到 `_Intake.ingested` 上。"""
     fetched = _ExternalFetch(_abstracts(), 2, 0.1)
     monkeypatch.setattr("app.agent.tools._external_sources",
-                        lambda topic, ctx: _value(fetched))
+                        lambda topic, ctx, *, judge_goal="": _value(fetched))
     monkeypatch.setattr("app.agent.tools.external_knowledge_enabled", lambda: True)
     _fake_graph(monkeypatch, default=0)
     seen = _fake_ingest(monkeypatch)
@@ -531,7 +531,7 @@ def test_diagnostic_reports_the_cost(monkeypatch):
     _fake_ingest(monkeypatch)
     fetched = _ExternalFetch(_abstracts(), 2, 0.1)
     monkeypatch.setattr("app.agent.tools._external_sources",
-                        lambda topic, ctx: _value(fetched))
+                        lambda topic, ctx, *, judge_goal="": _value(fetched))
     monkeypatch.setattr("app.agent.tools.external_knowledge_enabled", lambda: True)
 
     result, _, _ = _run_generate(_ctx([]))
@@ -550,7 +550,7 @@ def test_switch_off_leaves_no_trace(monkeypatch):
     _fake_graph(monkeypatch, default=0)
     fetched = _ExternalFetch(_abstracts(), 2, 0.1)
     monkeypatch.setattr("app.agent.tools._external_sources",
-                        lambda topic, ctx: _value(fetched))
+                        lambda topic, ctx, *, judge_goal="": _value(fetched))
     monkeypatch.setattr("app.agent.tools.external_knowledge_enabled", lambda: True)
 
     result, _, _ = _run_generate(_ctx([]))
